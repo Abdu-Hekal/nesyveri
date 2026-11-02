@@ -1,0 +1,30 @@
+system:
+  name: mnist
+model:
+  arch: examples/MNIST/model_definition.py:NormalizedSimpleEventCNN
+  weights: examples/MNIST/saved_models/cnn_no_softmax.pt
+  args:
+    num_classes: 5
+symbols:
+  groups:
+    magnitude: [smaller_than_3, between_3_and_6, larger_than_6]
+    parity: [even, odd]
+  order: [magnitude, parity]
+automaton:
+  states: [0, 1, 2, 3]
+  initial: 0
+  accepting: [3]
+  logic_constraints_groups: [magnitude]
+  transitions:
+    - {src: 0, dst: 0, guard: "~(even & larger_than_6)"}
+    - {src: 0, dst: 1, guard: "even & larger_than_6"}
+    - {src: 1, dst: 1, guard: "~(~even & ~larger_than_6)"}
+    - {src: 1, dst: 2, guard: "~even & ~larger_than_6"}
+    - {src: 2, dst: 2, guard: "~smaller_than_3"}
+    - {src: 2, dst: 3, guard: "smaller_than_3"}
+    - {src: 3, dst: 3, guard: "true"}
+data:
+  loader: examples/MNIST/data.py:load_mnist_system_data
+  args:
+    only_test: true
+    # Optional: fixed_sequence_length: 5  # pin every sequence to length T (fixed-length experiments)

@@ -1,0 +1,32 @@
+[tool.poetry]
+name = "nesyveri"
+version = "0.1.0"
+description = "End-to-end verification of neuro-symbolic automata via contrastive logit-gaps"
+authors = ["Abdelrahman Hekal", "Vasileios Manginas", "Nikolaos Manginas", "Alessio Lomuscio"]
+readme = "README.md"
+license = "GPL-3.0-only"
+packages = [
+    { include = "src" },
+]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+deepfa = {git = "https://github.com/nmanginas/deepfa.git"}
+auto_LiRPA = {git = "https://github.com/Verified-Intelligence/auto_LiRPA.git"}
+nnf = "*"
+black = "^24.4.2"
+pandas = "^2.2.2"
+scikit-learn = "^1.5.1"
+numpy = ">=1.23.0,<2.0"
+rich = "^13.7.1"
+onnx = ">=1.17,<1.19"
+pyyaml = "^6.0.1"
+av = "^17.0.1"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.group.dev.dependencies]
+setuptools = "^68.0.0"
+matplotlib = "^3.8.0"

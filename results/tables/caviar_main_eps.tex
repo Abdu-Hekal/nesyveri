@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{CAVIAR (stride 25): clips certified out of $13$ by variant and $\varepsilon$, with amortized wall time (\textit{s/seq}). Best per-column certified count and lowest \textit{s/seq} bold.}
+\label{tab:caviar-main-eps}
+\small
+\begin{tabular}{lcrcrcrcr}
+\toprule
+\textbf{Variant}
+ & \multicolumn{2}{c}{$\varepsilon=2e\text{-}05$}
+ & \multicolumn{2}{c}{$\varepsilon=5e\text{-}05$}
+ & \multicolumn{2}{c}{$\varepsilon=0.0001$}
+ & \multicolumn{2}{c}{$\varepsilon=0.0002$} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+ & cert.\ & \textit{s/seq}
+ & cert.\ & \textit{s/seq}
+ & cert.\ & \textit{s/seq}
+ & cert.\ & \textit{s/seq} \\
+\midrule
+Baseline (recursive) & \textbf{13} & \textit{177} & \textbf{13} & \textit{200} & \textbf{12} & \textit{232} & 1 & \textit{283} \\
+CLG (recursive)      & \textbf{13} & \textit{158} & \textbf{13} & \textit{181} & 11 & \textit{210} & \textbf{9} & \textit{261} \\
+CLG temporal-op      & \textbf{13} & \textbf{\textit{72}} & \textbf{13} & \textbf{\textit{91}} & 11 & \textbf{\textit{116}} & \textbf{9} & \textbf{\textit{165}} \\
+\bottomrule
+\end{tabular}
+\end{table}

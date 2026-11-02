@@ -1,0 +1,99 @@
+system:
+  name: mnist_expA2_L10
+model:
+  arch: examples/MNIST/model_definition.py:NormalizedSimpleEventCNN
+  weights: examples/MNIST/saved_models/cnn_no_softmax.pt
+  args:
+    num_classes: 5
+symbols:
+  groups:
+    magnitude:
+    - smaller_than_3
+    - between_3_and_6
+    - larger_than_6
+    parity:
+    - even
+    - odd
+  order:
+  - magnitude
+  - parity
+automaton:
+  states:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  initial: 0
+  accepting:
+  - 9
+  logic_constraints_groups:
+  - magnitude
+  transitions:
+  - src: 0
+    dst: 0
+    guard: ~(odd & between_3_and_6)
+  - src: 0
+    dst: 1
+    guard: odd & between_3_and_6
+  - src: 1
+    dst: 1
+    guard: ~(even & smaller_than_3)
+  - src: 1
+    dst: 2
+    guard: even & smaller_than_3
+  - src: 2
+    dst: 2
+    guard: ~(odd & larger_than_6)
+  - src: 2
+    dst: 3
+    guard: odd & larger_than_6
+  - src: 3
+    dst: 3
+    guard: ~(even & between_3_and_6)
+  - src: 3
+    dst: 4
+    guard: even & between_3_and_6
+  - src: 4
+    dst: 4
+    guard: ~(odd & between_3_and_6)
+  - src: 4
+    dst: 5
+    guard: odd & between_3_and_6
+  - src: 5
+    dst: 5
+    guard: ~(even & smaller_than_3)
+  - src: 5
+    dst: 6
+    guard: even & smaller_than_3
+  - src: 6
+    dst: 6
+    guard: ~(odd & larger_than_6)
+  - src: 6
+    dst: 7
+    guard: odd & larger_than_6
+  - src: 7
+    dst: 7
+    guard: ~(even & between_3_and_6)
+  - src: 7
+    dst: 8
+    guard: even & between_3_and_6
+  - src: 8
+    dst: 8
+    guard: ~(odd & between_3_and_6)
+  - src: 8
+    dst: 9
+    guard: odd & between_3_and_6
+  - src: 9
+    dst: 9
+    guard: 'true'
+data:
+  loader: examples/MNIST/data_chain.py:load_chain_system_data
+  args:
+    only_test: true
+    fixed_sequence_length: 20

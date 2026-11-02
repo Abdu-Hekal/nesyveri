@@ -1,0 +1,21 @@
+% Auto-generated --- experiments/build_ablation_appendix.py
+\begin{table}[!tp]
+\centering
+\caption{Slack decomposition on NeSyA-MNIST at $\varepsilon{=}0.005$ (log-probability units). Transition-score widths are taken over all (frame, transition) pairs; the temporal gap is the actual end-to-end bound minus the bound predicted by summing per-step bounds along the SAT-accepting path.}
+\label{tab:abl-slack}
+\begin{tabular}{lr}
+\toprule
+\textbf{Quantity} & \textbf{Value} \\
+\midrule
+CNN logit width (median) & 2.26 \\
+Transition-score width, baseline (median) & 4.87 \\
+Transition-score width, CLG (median) & 0.0002 \\
+Transitions where CLG is strictly tighter & 57\% \\
+\midrule
+Temporal gap, $y{=}1$ lower bound (median) & 0.000 \\
+Temporal gap, $y{=}0$ lower bound (median) & 0.000 \\
+Temporal gap, $y{=}0$ upper bound (mean) & 2.42 \\
+$y{=}1$ sequences with no regime-B transition on the SAT-accepting path & 99.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,13 @@
+label,path_kind,regime,count
+0,per_frame,A,24070
+0,per_frame,AMB,1044
+0,per_frame,B,17922
+0,sat_accepting,A,4475
+0,sat_accepting,AMB,150
+0,sat_accepting,B,1523
+1,per_frame,A,25216
+1,per_frame,AMB,1064
+1,per_frame,B,18779
+1,sat_accepting,A,6225
+1,sat_accepting,AMB,203
+1,sat_accepting,B,9

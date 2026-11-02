@@ -1,0 +1,19 @@
+% Auto-generated --- experiments/build_ablation_appendix.py
+\begin{table}[!hb]
+\centering
+\caption{Automaton-size ablation on NeSyA-MNIST ($K{=}6$, $\varepsilon{=}0.005$, $T{=}20$): certified fraction $y{=}0\,/\,y{=}1$ (\%) by variant, with amortized wall time (\textit{s/seq}). Off-path decoy states grow $|Q|$ with the accepting task fixed; a chain of length $L$ adds $L{-}1$ required events to the accepting path.}
+\label{tab:abl-automaton}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Variant} & \multicolumn{2}{c}{Decoy states} & \multicolumn{3}{c}{Chain length} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-6}
+ & $|Q|{=}5$ & $|Q|{=}15$ & $L{=}5$ & $L{=}10$ & $L{=}15$ \\
+\midrule
+Baseline (recursive) & 35.4/0.0 (\textit{0.8}) & 35.4/0.0 (\textit{1.6}) & 16.5/0.0 (\textit{0.8}) & 89.0/0.0 (\textit{1.3}) & 100.0/0.0 (\textit{1.9}) \\
+CLG (recursive) & 76.2/74.6 (\textit{0.7}) & 76.2/74.6 (\textit{1.3}) & 73.4/74.0 (\textit{0.7}) & 98.4/68.6 (\textit{1.1}) & 100.0/57.2 (\textit{1.6}) \\
+CLG temporal-op & 95.5/76.4 (\textit{0.5}) & 95.5/76.4 (\textit{0.6}) & 93.2/75.6 (\textit{0.5}) & 99.6/69.5 (\textit{0.6}) & 100.0/57.2 (\textit{0.6}) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{NeSyA-MNIST: certified fraction (\%) by variant and $\varepsilon$, with amortized wall time (\textit{s/seq}). Per-label split in Appendix~\ref{app:per-label}. Best per-column percentage values and lowest \textit{s/seq} bold.}
+\label{tab:mnist-main-eps}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcrcrcrcr}
+\toprule
+\textbf{Variant}
+ & \multicolumn{2}{c}{$\varepsilon=0.001$}
+ & \multicolumn{2}{c}{$\varepsilon=0.002$}
+ & \multicolumn{2}{c}{$\varepsilon=0.005$}
+ & \multicolumn{2}{c}{$\varepsilon=0.01$} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+ & cert.\ \% & \textit{s/seq}
+ & cert.\ \% & \textit{s/seq}
+ & cert.\ \% & \textit{s/seq}
+ & cert.\ \% & \textit{s/seq} \\
+\midrule
+Baseline (recursive) & 99.2          & \textit{0.16} & 57.2          & \textit{0.20} & 42.5          & \textit{0.23} & 26.7          & \textit{0.25} \\
+CLG (recursive)      & \textbf{99.5} & \textit{0.15} & 98.7          & \textit{0.19} & 92.5          & \textit{0.22} & 59.9          & \textit{0.24} \\
+CLG path-unroll      & \textbf{99.5} & \textit{0.14} & \textbf{99.0} & \textit{0.17} & 93.8          & \textbf{\textit{0.20}} & 64.7          & \textit{0.22} \\
+CLG temporal-op      & 99.4          & \textbf{\textit{0.13}} & \textbf{99.0} & \textbf{\textit{0.16}} & \textbf{93.9} & \textbf{\textit{0.20}} & \textbf{65.0} & \textbf{\textit{0.21}} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

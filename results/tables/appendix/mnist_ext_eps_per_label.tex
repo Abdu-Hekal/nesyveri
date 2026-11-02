@@ -1,0 +1,21 @@
+% Tabular only (wrap in a table float).
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Variant}
+ & \multicolumn{2}{c}{$\varepsilon=0.0001$}
+ & \multicolumn{2}{c}{$\varepsilon=0.0002$}
+ & \multicolumn{2}{c}{$\varepsilon=0.0005$}
+ & \multicolumn{2}{c}{$\varepsilon=0.001$} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+ & $y{=}0$ & $y{=}1$
+ & $y{=}0$ & $y{=}1$
+ & $y{=}0$ & $y{=}1$
+ & $y{=}0$ & $y{=}1$ \\
+\midrule
+Baseline (recursive) & 100.0 & \textbf{97.8} & 100.0 & 93.5          & 100.0 & 0.0           & 100.0 & 0.0 \\
+CLG (recursive)      & 100.0 & \textbf{97.8} & 100.0 & \textbf{97.8} & 100.0 & \textbf{93.5} & 100.0 & 78.3 \\
+CLG temporal-op      & 100.0 & \textbf{97.8} & 100.0 & \textbf{97.8} & 100.0 & \textbf{93.5} & 100.0 & \textbf{80.4} \\
+\bottomrule
+\end{tabular}
+}

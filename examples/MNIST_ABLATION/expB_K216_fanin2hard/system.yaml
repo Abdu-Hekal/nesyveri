@@ -1,0 +1,77 @@
+system:
+  name: mnist_expB_K216_fanin2hard
+model:
+  arch: examples/MNIST_EXT/model_triplet.py:TripletNormalizedSimpleEventCNN
+  weights: examples/MNIST/saved_models/cnn_no_softmax.pt
+  args:
+    num_classes: 5
+symbols:
+  groups:
+    magnitude_d1:
+    - smaller_than_3_d1
+    - between_3_and_6_d1
+    - larger_than_6_d1
+    parity_d1:
+    - even_d1
+    - odd_d1
+    magnitude_d2:
+    - smaller_than_3_d2
+    - between_3_and_6_d2
+    - larger_than_6_d2
+    parity_d2:
+    - even_d2
+    - odd_d2
+    magnitude_d3:
+    - smaller_than_3_d3
+    - between_3_and_6_d3
+    - larger_than_6_d3
+    parity_d3:
+    - even_d3
+    - odd_d3
+  order:
+  - magnitude_d1
+  - parity_d1
+  - magnitude_d2
+  - parity_d2
+  - magnitude_d3
+  - parity_d3
+automaton:
+  states:
+  - 0
+  - 1
+  - 2
+  - 3
+  initial: 0
+  accepting:
+  - 3
+  logic_constraints_groups:
+  - magnitude_d1
+  - magnitude_d2
+  - magnitude_d3
+  transitions:
+  - src: 0
+    dst: 0
+    guard: ~((odd_d1 & between_3_and_6_d1) & (odd_d2 & between_3_and_6_d2))
+  - src: 0
+    dst: 1
+    guard: (odd_d1 & between_3_and_6_d1) & (odd_d2 & between_3_and_6_d2)
+  - src: 1
+    dst: 1
+    guard: ~((even_d1 & smaller_than_3_d1) & (even_d2 & smaller_than_3_d2))
+  - src: 1
+    dst: 2
+    guard: (even_d1 & smaller_than_3_d1) & (even_d2 & smaller_than_3_d2)
+  - src: 2
+    dst: 2
+    guard: ~((odd_d1 & larger_than_6_d1) & (odd_d2 & larger_than_6_d2))
+  - src: 2
+    dst: 3
+    guard: (odd_d1 & larger_than_6_d1) & (odd_d2 & larger_than_6_d2)
+  - src: 3
+    dst: 3
+    guard: 'true'
+data:
+  loader: examples/MNIST/data_chain.py:load_chain_triplet_general
+  args:
+    only_test: true
+    fixed_sequence_length: 10

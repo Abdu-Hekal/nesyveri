@@ -1,0 +1,25 @@
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Logs and solver/export files
+*.log
+*.lp
+*.ilp
+*.onnx
+
+# Checkpoints produced at run time
+examples/*/checkpoints/
+
+# Regenerated MNIST configs with fixed T
+experiments/generated/*.yaml
+
+# LaTeX build artifacts
+results/**/*.aux
+results/**/*.bbl
+results/**/*.blg
+results/**/*.out
+results/**/*.synctex.gz
+results/**/*.fls
+results/**/*.fdb_latexmk
+results/**/*.toc

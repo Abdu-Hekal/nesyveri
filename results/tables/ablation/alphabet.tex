@@ -1,0 +1,18 @@
+% Auto-generated --- experiments/build_ablation_appendix.py
+\begin{table}[!tp]
+\centering
+\caption{Alphabet and fan-in ablation ($|Q|{=}4$, $T{=}10$), CLG (recursive) on $y{=}1$ sequences: $\varepsilon_{50}$ is the radius at which half of the sequences certify (log-interpolated), cert.\ \% is the certified fraction at $\varepsilon{=}0.002$, and width is the median bound width at $\varepsilon{=}0.001$. Full results in Table~\ref{tab:abl-alphabet-full}.}
+\label{tab:abl-alphabet}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Arm} & $\varepsilon_{50}$ & cert.\ \% at $\varepsilon{=}0.002$ & width at $\varepsilon{=}0.001$ \\
+\midrule
+$K{=}6$, fan-in 1 & 0.0086 & 98.1 & 0.0003 \\
+$K{=}36$, fan-in 1 & 0.0048 & 87.1 & 0.0011 \\
+$K{=}216$, fan-in 1 & 0.0034 & 80.7 & 0.0037 \\
+$K{=}216$, fan-in 2 (hard) & 0.0032 & 76.4 & 0.0038 \\
+$K{=}216$, fan-in 3 (hard) & 0.0026 & 67.6 & 0.0126 \\
+$K{=}216$, fan-in 3 (easy) & 0.0032 & 78.6 & 0.0047 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,22 @@
+% Tabular only (wrap in a table float).
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Variant}
+ & \multicolumn{2}{c}{$\varepsilon=0.001$}
+ & \multicolumn{2}{c}{$\varepsilon=0.002$}
+ & \multicolumn{2}{c}{$\varepsilon=0.005$}
+ & \multicolumn{2}{c}{$\varepsilon=0.01$} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+ & $y{=}0$ & $y{=}1$
+ & $y{=}0$ & $y{=}1$
+ & $y{=}0$ & $y{=}1$
+ & $y{=}0$ & $y{=}1$ \\
+\midrule
+Baseline (recursive) & \textbf{99.8} & 98.7 & 98.4 & 14.9 & 83.9 & 0.0 & 52.8 & 0.0 \\
+CLG (recursive)      & \textbf{99.8} & \textbf{99.2} & 99.0 & \textbf{98.3} & 96.0 & 88.9 & 70.1 & \textbf{49.3} \\
+CLG path-unroll      & \textbf{99.8} & \textbf{99.2} & \textbf{99.7} & \textbf{98.3} & 98.2 & 89.3 & 79.7 & \textbf{49.3} \\
+CLG temporal-op      & 99.7 & \textbf{99.2} & \textbf{99.7} & \textbf{98.3} & \textbf{98.3} & \textbf{89.4} & \textbf{80.2} & \textbf{49.3} \\
+\bottomrule
+\end{tabular}
+}

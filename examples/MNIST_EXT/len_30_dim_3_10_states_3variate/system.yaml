@@ -1,0 +1,120 @@
+system:
+  name: mnist_ext_len_30_dim_3_10_states_3variate
+model:
+  arch: examples/MNIST_EXT/model_triplet.py:TripletNormalizedSimpleEventCNN
+  weights: examples/MNIST/saved_models/cnn_no_softmax.pt
+  args:
+    num_classes: 5
+symbols:
+  groups:
+    magnitude_d1:
+    - smaller_than_3_d1
+    - between_3_and_6_d1
+    - larger_than_6_d1
+    parity_d1:
+    - even_d1
+    - odd_d1
+    magnitude_d2:
+    - smaller_than_3_d2
+    - between_3_and_6_d2
+    - larger_than_6_d2
+    parity_d2:
+    - even_d2
+    - odd_d2
+    magnitude_d3:
+    - smaller_than_3_d3
+    - between_3_and_6_d3
+    - larger_than_6_d3
+    parity_d3:
+    - even_d3
+    - odd_d3
+  order:
+  - magnitude_d1
+  - parity_d1
+  - magnitude_d2
+  - parity_d2
+  - magnitude_d3
+  - parity_d3
+automaton:
+  states:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  initial: 0
+  accepting:
+  - 9
+  logic_constraints_groups:
+  - magnitude_d1
+  - magnitude_d2
+  - magnitude_d3
+  transitions:
+  - src: 0
+    dst: 0
+    guard: ~((odd_d1 & even_d2) | (even_d1 & odd_d3))
+  - src: 0
+    dst: 1
+    guard: (odd_d1 & even_d2) | (even_d1 & odd_d3)
+  - src: 1
+    dst: 1
+    guard: ~((even_d1 & odd_d2) | (odd_d1 & odd_d3))
+  - src: 1
+    dst: 2
+    guard: (even_d1 & odd_d2) | (odd_d1 & odd_d3)
+  - src: 2
+    dst: 2
+    guard: ~(even_d1 & odd_d2 & larger_than_6_d3)
+  - src: 2
+    dst: 3
+    guard: even_d1 & odd_d2 & larger_than_6_d3
+  - src: 3
+    dst: 3
+    guard: ~(odd_d1 & even_d2 & even_d3)
+  - src: 3
+    dst: 4
+    guard: odd_d1 & even_d2 & even_d3
+  - src: 4
+    dst: 4
+    guard: ~(between_3_and_6_d1 & smaller_than_3_d2 & larger_than_6_d3)
+  - src: 4
+    dst: 5
+    guard: between_3_and_6_d1 & smaller_than_3_d2 & larger_than_6_d3
+  - src: 5
+    dst: 5
+    guard: ~((even_d1 & odd_d3) | (odd_d1 & odd_d2))
+  - src: 5
+    dst: 6
+    guard: (even_d1 & odd_d3) | (odd_d1 & odd_d2)
+  - src: 6
+    dst: 6
+    guard: ~even_d3
+  - src: 6
+    dst: 7
+    guard: even_d3
+  - src: 7
+    dst: 7
+    guard: ~(even_d1 & smaller_than_3_d2 & larger_than_6_d3)
+  - src: 7
+    dst: 8
+    guard: even_d1 & smaller_than_3_d2 & larger_than_6_d3
+  - src: 8
+    dst: 8
+    guard: ~(odd_d1 & odd_d2 & odd_d3)
+  - src: 8
+    dst: 9
+    guard: odd_d1 & odd_d2 & odd_d3
+  - src: 9
+    dst: 9
+    guard: 'true'
+data:
+  loader: examples/MNIST_EXT/data.py:load_mnist_ext_data
+  args:
+    dataset_root: examples/MNIST_EXT/len_30_dim_3_10_states_3variate
+    only_test: true
+    dim: 3

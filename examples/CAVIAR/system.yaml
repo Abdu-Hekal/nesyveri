@@ -1,0 +1,50 @@
+# CAVIAR automaton from nesya (https://github.com/nmanginas/nesya/tree/main/nesya/caviar)
+# and NeSyA (https://arxiv.org/abs/2412.07331)
+#
+# States: 0=no_event, 1=moving, 2=interacting
+# Accepting: moving (state 1)
+# Symbols: p1 (walking,running,active,inactive), p2 (same), close_p1_p2 (binary)
+#
+# Transitions match nesya/caviar/utils/caviar_vision.py exactly.
+# NOTE: Use --logits for log-semiring verification (recommended for CAVIAR).
+system:
+  name: caviar
+model:
+  arch: examples/CAVIAR/model_definition.py:CaviarSymbolGrounder
+  weights: examples/CAVIAR/saved_models/caviar_symbol_grounder.pt
+  args: {}
+symbols:
+  groups:
+    p1: [p1_walking, p1_running, p1_active, p1_inactive]
+    p2: [p2_walking, p2_running, p2_active, p2_inactive]
+    close_p1_p2: [close_p1_p2, no_close_p1_p2]
+  order: [p1, p2, close_p1_p2]
+automaton:
+  states: [0, 1, 2]
+  initial: 0
+  accepting: [1]
+  # nesya uses constraint_1 & constraint_2 only (p1, p2); close_p1_p2 has no constraint
+  logic_constraints_groups: [p1, p2]
+  transitions:
+    # 0 -> 1 (moving): p1_walking & p2_walking & close_p1_p2
+    - {src: 0, dst: 1, guard: "p1_walking & p2_walking & close_p1_p2"}
+    # 0 -> 2 (interacting): close & (p1_active|p1_inactive) & (p2_active|p2_inactive)
+    - {src: 0, dst: 2, guard: "close_p1_p2 & (p1_active | p1_inactive) & (p2_active | p2_inactive)"}
+    # 0 -> 0 (no_event): ~t12 & ~t13
+    - {src: 0, dst: 0, guard: "~(p1_walking & p2_walking & close_p1_p2) & ~(close_p1_p2 & (p1_active | p1_inactive) & (p2_active | p2_inactive))"}
+    # 1 -> 0: t21 = (~close & (p1_walking|p2_walking)) | (p1_active & (p2_active|p2_inactive)) | (p1_inactive & p2_active) | p1_running | p2_running
+    - {src: 1, dst: 0, guard: "(~close_p1_p2 & (p1_walking | p2_walking)) | (p1_active & (p2_active | p2_inactive)) | (p1_inactive & p2_active) | p1_running | p2_running"}
+    # 1 -> 1: t22 = ~t21
+    - {src: 1, dst: 1, guard: "~((~close_p1_p2 & (p1_walking | p2_walking)) | (p1_active & (p2_active | p2_inactive)) | (p1_inactive & p2_active) | p1_running | p2_running)"}
+    # 2 -> 0: t31 = (~close & (p1_walking|p2_walking)) | p1_running | p2_running
+    - {src: 2, dst: 0, guard: "(~close_p1_p2 & (p1_walking | p2_walking)) | p1_running | p2_running"}
+    # 2 -> 2: t33 = ~t31
+    - {src: 2, dst: 2, guard: "~((~close_p1_p2 & (p1_walking | p2_walking)) | p1_running | p2_running)"}
+data:
+  loader: examples/CAVIAR/data.py:load_caviar_system_data
+  args:
+    caviar_dir: ~/.cache/caviar_raw/caviar_videos
+    num_sequences: 50
+    subset: all
+    min_frames: 20
+    stride: 25
