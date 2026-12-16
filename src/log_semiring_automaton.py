@@ -791,7 +791,11 @@ def dp_interval_forward(
                 torch.log(avail),
                 torch.full_like(avail, -LOG_ZERO),
             )
-            new_ub = torch.minimum(new_ub, ub_cap)
+            # As in tighten_simplex_bounds: apply the cap only when it is feasible
+            # (ub_cap >= lb). If the other states' LBs already use up the budget
+            # (in float32, a state LB within ~1e-8 of 0 rounds to probability 1.0),
+            # keep the DP UB instead of dropping it to -LOG_ZERO, below the LB.
+            new_ub = torch.where(ub_cap >= new_lb, torch.minimum(new_ub, ub_cap), new_ub)
 
         m_t = mask[:, t:t+1] @ ones_states
         lb_state = m_t * new_lb + (1.0 - m_t) * lb_state
